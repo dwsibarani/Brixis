@@ -1,6 +1,7 @@
 package com.brixis.app.core.di
 
 import android.content.Context
+import com.brixis.app.feature.game.domain.GameEngine
 
 /**
  * Root manual dependency injection contract for Brixis.
@@ -13,11 +14,14 @@ import android.content.Context
  */
 interface AppContainer {
     val applicationContext: Context
+    val gameEngine: GameEngine
 }
 
 class DefaultAppContainer(context: Context) : AppContainer {
     override val applicationContext: Context = context.applicationContext
 
-    // Phase 1-4: Wire lazy singletons for core/{database, datastore, audio}
+    override val gameEngine: GameEngine by lazy { GameEngine() }
+
+    // Phase 2-4: Wire lazy singletons for core/{database, datastore, audio}
     // and feature/{game, history, settings} repositories/use-cases here.
 }
